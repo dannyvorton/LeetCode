@@ -32,8 +32,8 @@ The number of nodes in each linked list is in the range [1, 100].
 It is guaranteed that the list represents a number that does not have leading zeros.
 */
 
-import java.util.Arrays;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class LC0002_AddTwoNumbers {
@@ -48,7 +48,7 @@ public class LC0002_AddTwoNumbers {
         int j = 0;
         int c = 0;
 
-        while (i < a.length || j < b.length || c > 0) {
+        while (i < l1.length || j < l2.length || c > 0) {
             int sum = c;
             if (i < l1.length) sum += l1[i++];
             if (j < l2.length) sum += l2[j++];
@@ -64,16 +64,44 @@ public class LC0002_AddTwoNumbers {
         int[] l1 = { 0 };
         int[] l2 = { 0 };
         int[] output = { 0 };
-        int[] result = { l1[0] + l2[0] };
-        return result;
+
+        List<Integer> result = new ArrayList<>();
+        int i = 0;
+        int j = 0;
+        int c = 0;
+
+        while (i < l1.length || j < l2.length || c > 0) {
+            int sum = c;
+            if (i < l1.length) sum += l1[i++];
+            if (j < l2.length) sum += l2[j++];
+
+            result.add(sum % 10);
+            c = sum / 10;
+        }
+
+        return result.stream().mapToInt(Integer::intValue).toArray();
     }
 
     public static int[] example3() {
         int[] l1 = { 9, 9, 9, 9, 9, 9, 9 };
         int[] l2 = { 9, 9, 9, 9 };
         int[] output = { 8, 9, 9, 9, 0, 0, 0, 1 };
-        int[] result = { l1[0] + l2[0], l1[1] + l2[1], l1[2] + l2[2], l1[3] + l2[3], l1[4], l1[5], l1[6], 1 };
-        return result;
+
+        List<Integer> result = new ArrayList<>();
+        int i = 0;
+        int j = 0;
+        int c = 0;
+
+        while (i < l1.length || j < l2.length || c > 0) {
+            int sum = c;
+            if (i < l1.length) sum += l1[i++];
+            if (j < l2.length) sum += l2[j++];
+
+            result.add(sum % 10);
+            c = sum / 10;
+        }
+
+        return result.stream().mapToInt(Integer::intValue).toArray();
     }
 
     public static void main(String[] args) {
