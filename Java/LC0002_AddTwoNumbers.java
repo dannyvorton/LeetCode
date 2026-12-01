@@ -41,20 +41,20 @@ public class LC0002_AddTwoNumbers {
     public static int[] example1() {
         int[] l1 = { 2, 4, 3 };
         int[] l2 = { 5, 6, 4 };
-        int[] output = { 7, 0, 8 };
+//        int[] output = { 7, 0, 8 };
 
         List<Integer> result = new ArrayList<>();
-        int i = 0;
-        int j = 0;
-        int c = 0;
+        int firstArray = 0;
+        int secondArray = 0;
+        int regrouping = 0;
 
-        while (i < l1.length || j < l2.length || c > 0) {
-            int sum = c;
-            if (i < l1.length) sum += l1[i++];
-            if (j < l2.length) sum += l2[j++];
+        while (firstArray < l1.length || secondArray < l2.length || regrouping > 0) {
+            int sum = regrouping;
+            if (firstArray < l1.length) sum += l1[firstArray++];
+            if (secondArray < l2.length) sum += l2[secondArray++];
 
             result.add(sum % 10);
-            c = sum / 10;
+            regrouping = sum / 10;
         }
 
         return result.stream().mapToInt(Integer::intValue).toArray();
@@ -63,20 +63,20 @@ public class LC0002_AddTwoNumbers {
     public static int[] example2() {
         int[] l1 = { 0 };
         int[] l2 = { 0 };
-        int[] output = { 0 };
+//        int[] output = { 0 };
 
         List<Integer> result = new ArrayList<>();
-        int i = 0;
-        int j = 0;
-        int c = 0;
+        int firstArray = 0;
+        int secondArray = 0;
+        int regrouping = 0;
 
-        while (i < l1.length || j < l2.length || c > 0) {
-            int sum = c;
-            if (i < l1.length) sum += l1[i++];
-            if (j < l2.length) sum += l2[j++];
+        while (firstArray < l1.length || secondArray < l2.length || regrouping > 0) {
+            int sum = regrouping;
+            if (firstArray < l1.length) sum += l1[firstArray++];
+            if (secondArray < l2.length) sum += l2[secondArray++];
 
             result.add(sum % 10);
-            c = sum / 10;
+            regrouping = sum / 10;
         }
 
         return result.stream().mapToInt(Integer::intValue).toArray();
