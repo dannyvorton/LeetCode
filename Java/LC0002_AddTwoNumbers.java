@@ -85,20 +85,20 @@ public class LC0002_AddTwoNumbers {
     public static int[] example3() {
         int[] l1 = { 9, 9, 9, 9, 9, 9, 9 };
         int[] l2 = { 9, 9, 9, 9 };
-        int[] output = { 8, 9, 9, 9, 0, 0, 0, 1 };
+//        int[] output = { 8, 9, 9, 9, 0, 0, 0, 1 };
 
         List<Integer> result = new ArrayList<>();
-        int i = 0;
-        int j = 0;
-        int c = 0;
+        int firstArray = 0;
+        int secondArray = 0;
+        int regrouping = 0;
 
-        while (i < l1.length || j < l2.length || c > 0) {
-            int sum = c;
-            if (i < l1.length) sum += l1[i++];
-            if (j < l2.length) sum += l2[j++];
+        while (firstArray < l1.length || secondArray < l2.length || regrouping > 0) {
+            int sum = regrouping;
+            if (firstArray < l1.length) sum += l1[firstArray++];
+            if (secondArray < l2.length) sum += l2[secondArray++];
 
             result.add(sum % 10);
-            c = sum / 10;
+            regrouping = sum / 10;
         }
 
         return result.stream().mapToInt(Integer::intValue).toArray();
