@@ -41,6 +41,17 @@ def example_1():
     second_list = 0
     regrouping = 0
 
+    while first_list < len(l1) or second_list < len(l2) or regrouping > 0:
+        sum_val = regrouping
+        if first_list < len(l1):
+            sum_val += l1[first_list]
+            first_list += 1
+        if second_list < len(l2):
+            sum_val += l2[second_list]
+            second_list += 1
+
+#        regrouping = sum_val // 10
+
     result = l1[0] + l2[0], l1[1] + l2[1], l1[2] + l2[2]
     return result
 
