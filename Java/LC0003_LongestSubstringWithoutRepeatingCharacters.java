@@ -35,7 +35,21 @@ s consists of English letters, digits, symbols and spaces.
 
 public class LC0003_LongestSubstringWithoutRepeatingCharacters {
 
+    public static String example1() {
+        return "Hello Example 1";
+    }
+
+    public static String example2() {
+        return "Hello Example 2";
+    }
+
+    public static String example3() {
+        return "Hello Example 3";
+    }
+
     public static void main(String[] args) {
-        System.out.println("Hello Problem 3");
+        System.out.println(example1());
+        System.out.println(example2());
+        System.out.println(example3());
     }
 }
