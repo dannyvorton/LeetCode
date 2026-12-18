@@ -33,6 +33,9 @@ Constraints:
 s consists of English letters, digits, symbols and spaces.
 */
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class LC0003_LongestSubstringWithoutRepeatingCharacters {
 
     public static String example1() {
